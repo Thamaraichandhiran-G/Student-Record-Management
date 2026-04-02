@@ -1,0 +1,5 @@
+Name,RollNo,Email,Password,Department,Year,Phone,Address,DOB
+John Doe,2024CS001,john.doe@college.edu,2024CS001,Computer Science,2024,9876543210,"123 Main St, City",2005-01-15
+Jane Smith,2024CS002,jane.smith@college.edu,2024CS002,Computer Science,2024,9876543211,"456 Park Ave, City",2005-03-22
+Alice Johnson,2024IT001,alice.j@college.edu,2024IT001,Information Technology,2024,9876543212,"789 Oak Ln, City",2005-07-10
+Bob Wilson,2024EC001,bob.w@college.edu,2024EC001,Electronics,2024,9876543213,"321 Elm St, City",2005-11-05

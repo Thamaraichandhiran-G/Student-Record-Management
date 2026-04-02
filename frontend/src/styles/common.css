@@ -1,0 +1,106 @@
+/* ScholarVault Common Styles */
+
+/* Color Variables */
+:root {
+    /* Amber Color Palette */
+    --color-amber-50: #fffbeb;
+    --color-amber-100: #fef3c7;
+    --color-amber-200: #fde68a;
+    --color-amber-300: #fcd34d;
+    --color-amber-400: #fbbf24;
+    --color-amber-500: #f59e0b;
+    --color-amber-600: #d97706;
+    --color-amber-700: #b45309;
+    --color-amber-800: #92400e;
+    --color-amber-900: #78350f;
+
+    /* Orange Color for Header */
+    --color-orange-400: #f59e0b;
+
+    /* Primary Colors (existing) */
+    --color-primary-900: #164e63;
+    --color-primary-950: #083344;
+
+    /* Spacing */
+    --header-height: 64px;
+    --sidebar-width: 256px;
+}
+
+/* Utility Classes */
+.bg-amber-200 {
+    background-color: var(--color-amber-200);
+}
+
+.bg-amber-400 {
+    background-color: var(--color-amber-400);
+}
+
+.bg-amber-500 {
+    background-color: var(--color-amber-500);
+}
+
+.text-amber-500 {
+    color: var(--color-amber-500);
+}
+
+.text-amber-600 {
+    color: var(--color-amber-600);
+}
+
+.text-amber-900 {
+    color: var(--color-amber-900);
+}
+
+.hover\:bg-amber-200:hover {
+    background-color: var(--color-amber-200);
+}
+
+.hover\:bg-amber-600:hover {
+    background-color: var(--color-amber-600);
+}
+
+/* Primary Utility Classes */
+.bg-primary-900 {
+    background-color: var(--color-primary-900);
+}
+
+.bg-primary-950 {
+    background-color: var(--color-primary-950);
+}
+
+.text-primary-900 {
+    color: var(--color-primary-900);
+}
+
+.hover\:bg-primary-900:hover {
+    background-color: var(--color-primary-900);
+}
+
+.hover\:bg-slate-100:hover {
+    background-color: #f1f5f9;
+}
+
+/* Button Styles */
+.btn-amber {
+    background-color: var(--color-amber-500);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-amber:hover {
+    background-color: var(--color-amber-600);
+}
+
+/* Card Styles */
+.card-amber {
+    border: 1px solid var(--color-amber-200);
+    background-color: var(--color-amber-50);
+}
+
+/* Common Transitions */
+.transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

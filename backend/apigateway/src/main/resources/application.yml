@@ -1,0 +1,109 @@
+spring:
+  application:
+    name: api-gateway
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:5173"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            exposedHeaders: "Authorization, Content-Type"
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_LAST
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+        - id: student-profile-service
+          uri: lb://student-profile-service
+          predicates:
+            - Path=/students/**
+          filters:
+            - AuthenticationFilter
+        - id: document-management-service
+          uri: lb://document-management-service
+          predicates:
+            - Path=/documents/**
+          filters:
+            - AuthenticationFilter
+        - id: transcript-request-service
+          uri: lb://transcript-request-service
+          predicates:
+            - Path=/requests/**
+          filters:
+            - AuthenticationFilter
+        - id: admin-service
+          uri: lb://admin-service
+          predicates:
+            - Path=/admin/**
+          filters:
+            - AuthenticationFilter
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/notifications/**
+          filters:
+            - AuthenticationFilter
+        - id: report-service
+          uri: lb://report-service
+          predicates:
+            - Path=/reports/**
+          filters:
+            - AuthenticationFilter
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Auth Service
+        url: /auth/v3/api-docs
+      - name: Student Profile Service
+        url: /students/v3/api-docs
+      - name: Document Management Service
+        url: /documents/v3/api-docs
+      - name: Transcript Request Service
+        url: /requests/v3/api-docs
+      - name: Admin Service
+        url: /admin/v3/api-docs
+      - name: Notification Service
+        url: /notifications/v3/api-docs
+      - name: Report Service
+        url: /reports/v3/api-docs
+
+server:
+  port: 8060
+
+logging:
+  file:
+    name: logs/api-gateway.log
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.cloud.loadbalancer: INFO
+    com.netflix.discovery: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+
+app:
+  jwt:
+    secret: ${}
